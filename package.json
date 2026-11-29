@@ -1,0 +1,10 @@
+{
+  "name": "pi-web-tools",
+  "version": "1.0.0",
+  "description": "Web search, page fetch, curated docs search and literature search for Pi. Exa for the open web, Google Programmable Search over a vetted docs corpus, optional SearXNG science aggregation.",
+  "license": "MIT",
+  "keywords": ["pi-package", "pi-extension", "web-search", "exa", "searxng"],
+  "pi": {
+    "extensions": ["./src/exa-search.ts", "./src/curated-search.ts"]
+  }
+}
