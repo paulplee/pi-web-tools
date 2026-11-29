@@ -11,7 +11,8 @@ AGENT_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
 KEY_FILE="$AGENT_DIR/secrets/exa.key"
 DOCS_CX="${PI_WEB_CSE_DOCS:-530eb536b908442e0}"
 SCI_CX="${PI_WEB_CSE_SCIENCE:-55f6c8249652248cd}"
-SX="${PI_WEB_SEARXNG_URL:-}"
+# SearXNG may come from the env or from per-host <agentDir>/web-tools.json.
+SX="${PI_WEB_SEARXNG_URL:-$(python3 -c "import json,sys;print(json.load(open('$AGENT_DIR/web-tools.json')).get('searxngUrl',''))" 2>/dev/null)}"
 UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36"
 LIVE=0
 [ "${1:-}" = "--live" ] && LIVE=1
